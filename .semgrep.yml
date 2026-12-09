@@ -1,3 +1,50 @@
+rules:
+  - id: sql-injection-fstring
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Побудова SQL-запиту через f-string/форматування рядка з параметром
+      запиту — класична SQL-ін'єкція. Використовуй параметризовані запити
+      (placeholder `?` + tuple аргументів).
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute(f"...")
+          - pattern: |
+              $SQL = f"..."
+              $CUR.execute($SQL)
+    metadata:
+      cwe: CWE-89
 
-# Optional custom Semgrep rules (пример)
-rules: []
+  - id: flask-debug-true
+    languages: [python]
+    severity: ERROR
+    message: >-
+      app.run(debug=True) у продакшн-коді відкриває Werkzeug-дебагер і
+      дозволяє виконання довільного коду зловмисником.
+    pattern: $APP.run(..., debug=True, ...)
+    metadata:
+      cwe: CWE-94
+
+  - id: hardcoded-secret-key
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Жорстко закодований secret_key/пароль у коді. Секрети мають надходити
+      лише зі змінних оточення/секретів CI-CD.
+    patterns:
+      - pattern-either:
+          - pattern: $APP.secret_key = "..."
+          - pattern: os.environ.get("SECRET_KEY", "...")
+    metadata:
+      cwe: CWE-798
+
+  - id: plaintext-password-compare
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Пряме порівняння пароля у відкритому вигляді — паролі мають
+      зберігатися лише як хеш (PBKDF2/Argon2) і перевірятися через
+      check_password_hash.
+    pattern: $ROW["password"] == $PASSWORD
+    metadata:
+      cwe: CWE-256

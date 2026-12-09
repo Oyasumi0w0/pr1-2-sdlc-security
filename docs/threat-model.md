@@ -28,7 +28,8 @@
    - Виявлення: SAST, пентест-чекліст; лог-аналіз.  
    - Пом'якшення: хешування (PBKDF2/Argon2), lockout, 2FA (опційно).
 
-## Виявлені ризики/знахідки (заповнює студент)
-- [ ] R1 SQLi: ...
-- [ ] R2 XSS: ...
-- [ ] R3 Weak auth: ...
+## Виявлені ризики/знахідки
+- [x] R1 SQLi: підтверджено Semgrep (власне правило `sql-injection-fstring`, `docs/reports/semgrep_before.txt`) і Bandit (`B608`, `docs/reports/bandit_before.txt`).
+- [x] R2 XSS: підтверджено — `/echo` повертає параметр `msg` без екранування (ручна перевірка + заплановано у DAST-кроці).
+- [x] R3 Weak auth: підтверджено Semgrep (`plaintext-password-compare`) — пароль порівнюється у відкритому вигляді, локаут відсутній.
+- [x] R4 Dependency vulns: підтверджено `pip-audit` — `flask==3.0.3` має відому вразливість `PYSEC-2026-2151` (`docs/reports/pip_audit_before.txt`).
