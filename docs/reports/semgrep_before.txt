@@ -1,0 +1,35 @@
+                   
+                   
+┌─────────────────┐
+│ 4 Code Findings │
+└─────────────────┘
+              
+    src/app.py
+    ❯❱ hardcoded-secret-key
+          ❰❰ Blocking ❱❱
+          Жорстко закодований secret_key/пароль у коді. Секрети мають надходити лише зі змінних
+          оточення/секретів CI-CD.                                                             
+                                                                                               
+            7┆ app.secret_key = os.environ.get("SECRET_KEY", "hardcoded-dev-secret")  # intentionally weak
+   
+   ❯❯❱ sql-injection-fstring
+          ❰❰ Blocking ❱❱
+          Побудова SQL-запиту через f-string/форматування рядка з параметром запиту — класична SQL-ін'єкція.
+          Використовуй параметризовані запити (placeholder `?` + tuple аргументів).                         
+                                                                                                            
+           32┆ sql = f"SELECT id, title, body FROM posts WHERE title LIKE '%{q}%' OR body LIKE '%{q}%'"
+           33┆ rows = cur.execute(sql).fetchall()
+   
+   ❯❯❱ plaintext-password-compare
+          ❰❰ Blocking ❱❱
+          Пряме порівняння пароля у відкритому вигляді — паролі мають зберігатися лише як хеш (PBKDF2/Argon2)
+          і перевірятися через check_password_hash.                                                          
+                                                                                                             
+           45┆ if row and row["password"] == password:
+   
+   ❯❯❱ flask-debug-true
+          ❰❰ Blocking ❱❱
+          app.run(debug=True) у продакшн-коді відкриває Werkzeug-дебагер і дозволяє виконання довільного коду
+          зловмисником.                                                                                      
+                                                                                                             
+           63┆ app.run(host="0.0.0.0", port=5000, debug=True)

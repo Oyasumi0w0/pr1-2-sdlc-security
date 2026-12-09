@@ -11,7 +11,7 @@ instance/
 node_modules/
 # OS
 .DS_Store
-# Reports
-reports/
+# Reports (локальні сирі артефакти сканувань, не для коміту; docs/reports/ — коміту)
+/reports/
 coverage/
 demo.sqlite3

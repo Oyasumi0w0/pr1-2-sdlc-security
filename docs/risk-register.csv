@@ -1,5 +1,5 @@
 Risk ID,Threat,Likelihood,Impact,Severity,Owner,Status,Notes
-R1,SQLi,High,High,Critical,Team,Open,
-R2,XSS,Med,Med,High,Team,Open,
-R3,Weak auth,High,High,Critical,Team,Open,
-R4,Deps vulns,Med,Med,High,Team,Open,
+R1,SQLi,High,High,Critical,Team,Closed,Параметризований запит у /search; підтверджено повторним Semgrep/Bandit-скануванням (0 знахідок)
+R2,XSS,Med,Med,High,Team,Closed,markupsafe.escape у /echo
+R3,Weak auth,High,High,Critical,Team,Closed,Хешування паролів (PBKDF2) + локаут на 5 спроб
+R4,Deps vulns,Med,Med,High,Team,Closed,Flask оновлено 3.0.3 -> 3.1.3; pip-audit: No known vulnerabilities found
