@@ -1,0 +1,33 @@
+[
+  {
+    "check": "Reflected XSS /echo",
+    "payload": "<script>alert(1)</script>",
+    "status": 200,
+    "vulnerable": false,
+    "detail": "payload escaped"
+  },
+  {
+    "check": "SQL injection /search",
+    "payload": "' OR '1'='1",
+    "status": 200,
+    "vulnerable": false,
+    "detail": "parametrized query - payload treated as literal string"
+  },
+  {
+    "check": "Security response headers",
+    "status": 200,
+    "missing": [],
+    "severity": "info"
+  },
+  {
+    "check": "Session cookie flags",
+    "set_cookie_header": "session=eyJ1c2VyX2lkIjoxfQ.axm98A.u0OTGaZQm1R5b8ByvOypEDJyX9c; HttpOnly; Path=/; SameSite=Lax",
+    "httponly": true,
+    "samesite": true
+  },
+  {
+    "check": "Account lockout after repeated failed logins",
+    "locked_on_attempt": 6,
+    "triggered": true
+  }
+]

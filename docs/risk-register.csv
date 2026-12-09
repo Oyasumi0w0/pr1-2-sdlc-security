@@ -3,3 +3,4 @@ R1,SQLi,High,High,Critical,Team,Closed,Параметризований запи
 R2,XSS,Med,Med,High,Team,Closed,markupsafe.escape у /echo
 R3,Weak auth,High,High,Critical,Team,Closed,Хешування паролів (PBKDF2) + локаут на 5 спроб
 R4,Deps vulns,Med,Med,High,Team,Closed,Flask оновлено 3.0.3 -> 3.1.3; pip-audit: No known vulnerabilities found
+R5,Missing security headers,Low,Med,Medium,Team,Closed,Виявлено DAST-скриптом; додано X-Content-Type-Options/X-Frame-Options/CSP у after_request
